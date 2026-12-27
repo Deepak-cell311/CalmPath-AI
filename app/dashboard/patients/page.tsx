@@ -213,7 +213,7 @@ export default function PatientManagement() {
               <DialogHeader>
                 <DialogTitle>Invite New Patient</DialogTitle>
                 <DialogDescription>
-                  Send an invitation to a patient to join CalmPath through your facility.
+                  Send an invitation to a patient to join CoveMind AI through your facility.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleInvitePatient} className="space-y-4 h-[500px] overflow-y-auto">
@@ -449,7 +449,7 @@ export default function PatientManagement() {
               <div className="text-center py-12">
                 <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">No patients yet</h3>
-                <p className="text-gray-600 mb-4">Start by inviting your first patient to join CalmPath.</p>
+                <p className="text-gray-600 mb-4">Start by inviting your first patient to join CoveMind AI.</p>
                 {/* <Button onClick={() => setIsInviteDialogOpen(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Invite Patient

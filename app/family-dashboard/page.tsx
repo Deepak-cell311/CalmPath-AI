@@ -1114,11 +1114,11 @@ export default function FamilyDashboard() {
                     <div className="flex items-center gap-2 sm:gap-3">
                         <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 fill-blue-600" />
                         <div className="hidden sm:block">
-                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">CalmPath Family</h1>
+                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">CoveMind AI Family</h1>
                             <p className="text-sm text-gray-600">Care Dashboard</p>
                         </div>
                         <div className="sm:hidden">
-                            <h1 className="text-lg font-bold text-gray-900">CalmPath</h1>
+                            <h1 className="text-lg font-bold text-gray-900">CoveMind AI</h1>
                             <p className="text-xs text-gray-600">Family</p>
                         </div>
                     </div>

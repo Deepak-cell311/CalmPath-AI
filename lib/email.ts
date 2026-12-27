@@ -22,18 +22,18 @@ export async function sendInvitationEmail(
     // Placeholder email data
     const emailData: EmailData = {
       to: email,
-      subject: 'Welcome to CalmPath - You\'ve Been Invited!',
+      subject: 'Welcome to CoveMind AI - You\'ve Been Invited!',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #2563eb;">Welcome to CalmPath!</h1>
+          <h1 style="color: #2563eb;">Welcome to CoveMind AI!</h1>
           <p>Hello ${name},</p>
-          <p>You have been invited to join CalmPath, a comprehensive mental health management platform.</p>
+          <p>You have been invited to join CoveMind AI, a comprehensive mental health management platform.</p>
           ${message ? `<p><strong>Personal Message:</strong> ${message}</p>` : ''}
           <p>To get started:</p>
           <ol>
             <li>Click the link below to create your account</li>
             <li>Complete your profile setup</li>
-            <li>Begin your wellness journey with CalmPath</li>
+            <li>Begin your wellness journey with CoveMind AI</li>
           </ol>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/auth/register" 
@@ -42,27 +42,27 @@ export async function sendInvitationEmail(
             </a>
           </div>
           <p>If you have any questions, please don't hesitate to reach out to our support team.</p>
-          <p>Best regards,<br>The CalmPath Team</p>
+          <p>Best regards,<br>The CoveMind AI Team</p>
         </div>
       `,
       text: `
-        Welcome to CalmPath!
+        Welcome to CoveMind AI!
         
         Hello ${name},
         
-        You have been invited to join CalmPath, a comprehensive mental health management platform.
+        You have been invited to join CoveMind AI, a comprehensive mental health management platform.
         
         ${message ? `Personal Message: ${message}\n\n` : ''}
         To get started:
         1. Visit: ${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/auth/register
         2. Create your account
         3. Complete your profile setup
-        4. Begin your wellness journey with CalmPath
+        4. Begin your wellness journey with CoveMind AI
         
         If you have any questions, please don't hesitate to reach out to our support team.
         
         Best regards,
-        The CalmPath Team
+        The CoveMind AI Team
       `
     }
     
@@ -86,12 +86,12 @@ export async function sendWelcomeEmail(email: string, name: string): Promise<boo
   try {
     const emailData: EmailData = {
       to: email,
-      subject: 'Welcome to CalmPath!',
+      subject: 'Welcome to CoveMind AI!',
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h1 style="color: #2563eb;">Welcome to CalmPath!</h1>
+          <h1 style="color: #2563eb;">Welcome to CoveMind AI!</h1>
           <p>Hello ${name},</p>
-          <p>Thank you for joining CalmPath! We're excited to have you on board.</p>
+          <p>Thank you for joining CoveMind AI! We're excited to have you on board.</p>
           <p>Here's what you can do to get started:</p>
           <ul>
             <li>Complete your profile</li>
@@ -106,7 +106,7 @@ export async function sendWelcomeEmail(email: string, name: string): Promise<boo
             </a>
           </div>
           <p>If you need any help, our support team is here for you.</p>
-          <p>Best regards,<br>The CalmPath Team</p>
+          <p>Best regards,<br>The CoveMind AI Team</p>
         </div>
       `
     }

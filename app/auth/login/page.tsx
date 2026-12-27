@@ -139,7 +139,7 @@ export default function LoginPage() {
             </Link>
             <div className="flex items-center justify-center mb-4">
               <Heart className="w-8 h-8 text-red-500 mr-2" />
-              <h1 className="text-2xl font-bold text-gray-900">CalmPath AI</h1>
+              <h1 className="text-2xl font-bold text-gray-900">CoveMind AI</h1>
             </div>
             <p className="text-slate-600 text-lg">Choose your access mode</p>
             <p className="text-slate-500 text-sm mt-1">Select how you'd like to use the platform today</p>
@@ -230,7 +230,7 @@ export default function LoginPage() {
           </Link>
           <div className="flex items-center justify-center mb-4">
             <Heart className="w-8 h-8 text-red-500 mr-2" />
-            <h1 className="text-2xl font-bold text-gray-900">CalmPath AI</h1>
+            <h1 className="text-2xl font-bold text-gray-900">CoveMind AI</h1>
           </div>
           <p className="text-gray-600">Welcome back to your care journey</p>
         </div>
