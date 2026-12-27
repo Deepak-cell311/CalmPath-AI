@@ -164,9 +164,9 @@ function BillingSuccessContent() {
         {/* Additional Info */}
         <div className="mt-8 pt-6 border-t border-gray-200">
           <p className="text-sm text-gray-500">
-            Need help? Contact our support team at{' '}
+            Need help? Contact our support team:{' '}
             <a href="mailto:support@calmpathai.com" className="text-blue-500 hover:underline">
-              support@calmpathai.com
+              Email support
             </a>
           </p>
         </div>

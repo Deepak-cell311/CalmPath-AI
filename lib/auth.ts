@@ -53,9 +53,7 @@ class AuthClient {
   // Token management
   setToken(token: string): void {
     if (typeof window !== 'undefined') {
-      console.log("AuthClient: Storing token:", token.substring(0, 20) + "...")
       console.log("AuthClient: localStorage available:", !!window.localStorage)
-      console.log("AuthClient: Current localStorage authToken:", localStorage.getItem('authToken')?.substring(0, 20) + "...")
       
       try {
         localStorage.setItem('authToken', token)
@@ -64,7 +62,6 @@ class AuthClient {
         console.error("AuthClient: Error storing token:", error)
       }
       
-      console.log("AuthClient: Token stored, verifying:", localStorage.getItem('authToken')?.substring(0, 20) + "...")
     }
   }
 
@@ -72,7 +69,6 @@ class AuthClient {
     if (typeof window !== 'undefined') {
       try {
         const token = localStorage.getItem('authToken')
-        console.log("AuthClient: Retrieved token:", token ? token.substring(0, 20) + "..." : "null")
         return token
       } catch (error) {
         console.error("AuthClient: Error retrieving token:", error)
@@ -100,7 +96,6 @@ class AuthClient {
 
   // Authentication methods
   async login(email: string, password: string, accountType: "Patient" | "Family Member" | "Facility Staff", inviteCode?: string): Promise<LoginResponse> {
-    console.log("AuthClient: Login attempt for:", email, accountType)
     
     const data = await this.request<LoginResponse>('/api/auth/login-token', {
       method: 'POST',
@@ -119,7 +114,6 @@ class AuthClient {
   }
 
   async inviteLogin(email: string, inviteCode: string, accountType: "Patient" | "Family Member" | "Facility Staff"): Promise<LoginResponse> {
-    console.log("AuthClient: Invite login attempt for:", email, accountType, inviteCode)
     
     const data = await this.request<LoginResponse>('/api/auth/invite-login', {
       method: 'POST',
@@ -145,21 +139,7 @@ class AuthClient {
     this.removeToken()
   }
 
-  // Decode token to get user info (for debugging)
-  decodeToken(): any {
-    const token = this.getToken()
-    if (!token) return null
 
-    try {
-      console.log("AuthClient: Decoding token:", token.substring(0, 20) + "...")
-      const decoded = JSON.parse(Buffer.from(token, 'base64').toString())
-      console.log("AuthClient: Token decoded successfully:", decoded)
-      return decoded
-    } catch (error) {
-      console.error('AuthClient: Error decoding token:', error)
-      return null
-    }
-  }
 }
 
-export const authClient = new AuthClient() 
+export const authClient = new AuthClient()

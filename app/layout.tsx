@@ -7,7 +7,7 @@ import { AuthProvider } from "@/hooks/useAuth"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "CalmPath - Voice-First Therapeutic Assistant",
+  title: "CoveMind AI - Voice-First Therapeutic Assistant",
   description: "A caring voice companion for individuals with dementia and cognitive conditions",
     generator: 'v0.dev'
 }

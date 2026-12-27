@@ -84,14 +84,14 @@ export default function BillingCancelPage() {
               href="mailto:support@calmpathai.com" 
               className="text-blue-500 hover:underline"
             >
-              support@calmpathai.com
+              Email support
             </a>
             <span className="hidden sm:inline text-gray-400">•</span>
             <a 
               href="tel:+1-800-CALMPATH" 
               className="text-blue-500 hover:underline"
             >
-              1-800-CALMPATH
+              Call support
             </a>
           </div>
         </div>

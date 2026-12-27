@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Billing - CalmPath AI',
-  description: 'Payment processing for CalmPath AI family member subscriptions',
+  title: 'Billing - CoveMind AI',
+  description: 'Payment processing for CoveMind AI family member subscriptions',
 };
 
 export default function BillingLayout({

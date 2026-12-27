@@ -141,18 +141,18 @@ export default function SignupPage() {
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4">
             <ArrowLeft className="w-4 h-4" />
-            Back to CalmPath
+            Back to CoveMind AI
           </Link>
           <div className="flex items-center justify-center gap-2 mb-4">
             <Heart className="w-8 h-8 text-blue-600 fill-blue-600" />
-            <h1 className="text-2xl font-bold text-gray-900">CalmPath</h1>
+            <h1 className="text-2xl font-bold text-gray-900">CoveMind AI</h1>
           </div>
           <p className="text-gray-600">Create your account</p>
         </div>
 
         <Card>
           <CardHeader>
-            <CardTitle>Join CalmPath</CardTitle>
+            <CardTitle>Join CoveMind AI</CardTitle>
             <CardDescription>Create an account to get started</CardDescription>
             {apiError && <p className="text-red-500 mb-4">{apiError}</p>}
           </CardHeader>
