@@ -892,7 +892,7 @@ export default function PatientInterface() {
   //         <div className="flex items-center justify-between mb-2">
   //           <div className="flex items-center gap-2">
   //             <Heart className="w-6 h-6 fill-white" />
-  //             <span className="text-xl font-semibold">CalmPath</span>
+  //             <span className="text-xl font-semibold">CoveMind AI</span>
   //           </div>
   //           <div className="text-sm opacity-80">Memory Photos</div>
   //         </div>
@@ -1019,7 +1019,7 @@ export default function PatientInterface() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Heart className="w-6 h-6 fill-white" />
-              <span className="text-xl font-semibold">CalmPath</span>
+              <span className="text-xl font-semibold">CoveMind AI</span>
             </div>
             <Button onClick={stopBreathingExercise} variant="ghost" size="sm" className="text-white hover:bg-white/20">
               Done
@@ -1156,7 +1156,7 @@ export default function PatientInterface() {
   //         <div className="flex items-center justify-between">
   //           <div className="flex items-center gap-2">
   //             <Heart className="w-6 h-6 fill-white" />
-  //             <span className="text-xl font-semibold">CalmPath</span>
+  //             <span className="text-xl font-semibold">CoveMind AI</span>
   //           </div>
   //           <Button
   //             onClick={() => setCurrentActivity(null)}
@@ -1242,7 +1242,7 @@ export default function PatientInterface() {
           {/* Left Side: Logo */}
           <div className="flex items-center gap-2">
             <Heart className="w-6 h-6 fill-white" />
-            <span className="text-xl font-semibold">CalmPath</span>
+            <span className="text-xl font-semibold">CoveMind AI</span>
           </div>
 
           {/* Right Side: Notification + Login */}
@@ -1436,7 +1436,7 @@ export default function PatientInterface() {
                         }`}
                     >
                       <p className="font-medium text-xs mb-2 opacity-75">
-                        {message.type === "user" ? "You said:" : "CalmPath:"}
+                        {message.type === "user" ? "You said:" : "CoveMind AI:"}
                       </p>
                       <p className="text-sm leading-relaxed">{message.content}</p>
                       {message.photos && message.photos.length > 0 && (
