@@ -1,6 +1,6 @@
 # Patient Management API
 
-This document describes the Patient Management API integration for CalmPath AI.
+This document describes the Patient Management API integration for CoveMind AI.
 
 ## Features
 
@@ -134,7 +134,7 @@ Add user authentication to:
 - Patient search and filtering
 - Bulk operations
 - Patient activity tracking
-- Integration with other CalmPath modules
+- Integration with other CoveMind AI modules
 
 ## Troubleshooting
 

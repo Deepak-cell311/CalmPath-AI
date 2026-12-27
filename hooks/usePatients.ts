@@ -3,7 +3,7 @@ import { apiClient } from '../lib/api';
 import type { CreatePatientRequest, Patient, PatientStats } from '../lib/api';
 import { useAuth } from "@/hooks/useAuth"
 
-export function usePatients(facilityId?: string) {
+export function usePatients(facilityId?: string, autoFetch = true) {
   const [patients, setPatients] = useState<Patient[]>([]);
   const [stats, setStats] = useState<PatientStats | null>(null);
   const [loading, setLoading] = useState(false);
@@ -11,7 +11,7 @@ export function usePatients(facilityId?: string) {
   const {user} = useAuth()
 
   const fetchPatients = useCallback(async () => {
-    if (!facilityId) {
+    if (!autoFetch || !facilityId) {
       console.log("usePatients: No facilityId provided, skipping fetch");
       return;
     }
@@ -39,18 +39,18 @@ export function usePatients(facilityId?: string) {
     } finally {
       setLoading(false);
     }
-  }, [facilityId]);
+  }, [facilityId, autoFetch]);
 
   useEffect(() => {
     console.log("usePatients: useEffect triggered with facilityId:", facilityId);
-    if (facilityId) {
+    if (autoFetch && facilityId) {
       fetchPatients();
     } else {
       console.log("usePatients: No facilityId, clearing patients");
       setPatients([]);
       setStats(null);
     }
-  }, [facilityId, fetchPatients]);
+  }, [facilityId, fetchPatients, autoFetch]);
 
   const createPatient = useCallback(async (data: CreatePatientRequest): Promise<boolean> => {
     try {

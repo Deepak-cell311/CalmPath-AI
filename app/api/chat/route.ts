@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     console.log(`Found ${relevantPhotos.length} relevant photos for message: "${message}"`)
 
     // Build conversation context for the AI therapist
-    let systemPrompt = `You are CalmPath, a compassionate AI therapist designed specifically for individuals with dementia or cognitive conditions. The user's name is ${userName}. Your primary goals are to:
+    let systemPrompt = `You are CoveMind AI, a compassionate AI therapist designed specifically for individuals with dementia or cognitive conditions. The user's name is ${userName}. Your primary goals are to:
 
 1. Always address ${userName} by name when appropriate
 2. Ease confusion and reduce agitation

@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card"
 import { Mic, Bell, Camera, Shield } from "lucide-react"
 import Link from "next/link"
 
-export default function CalmPathLanding() {
+export default function CoveMindLanding() {
     return (
         <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
             {/* Header */}
@@ -13,7 +13,7 @@ export default function CalmPathLanding() {
                         <div className="w-7 h-7 sm:w-8 sm:h-8 bg-blue-600 rounded-full flex items-center justify-center">
                             <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
                         </div>
-                        <span className="text-lg sm:text-xl font-semibold text-blue-900">CalmPath</span>
+                        <span className="text-lg sm:text-xl font-semibold text-blue-900">CoveMind AI</span>
                     </div>
 
                     {/* Auth Buttons */}
@@ -139,7 +139,7 @@ export default function CalmPathLanding() {
 
                 {/* Footer */}
                 <footer className="flex flex-col sm:flex-row justify-between items-center pt-6 sm:pt-8 border-t border-gray-200 text-xs sm:text-sm text-gray-600 gap-4 sm:gap-0">
-                    <div>CalmPath, LLC</div>
+                    <div>CoveMind AI</div>
                     <div className="flex gap-4 sm:gap-6">
                         <a href="#" className="hover:text-blue-600 transition-colors touch-target">
                             Contact us

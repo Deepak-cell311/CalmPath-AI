@@ -6,7 +6,7 @@ CoveMind AI (formerly CalmPath AI) brings conversations, reminders, family memor
 
 > **Project status:** portfolio / development prototype, not an approved medical device, therapy, emergency-monitoring service or production-ready clinical system. Use only fictional users, photos and records. Do not enter real patient, clinical, health, payment or employer information. Care decisions and emergency care must remain with qualified people.
 
-The proposed CoveMind AI presentation rebrand is in [frontend PR #1](https://github.com/Deepak-cell311/CalmPath-AI/pull/1), not yet merged as of this documentation snapshot (27 December 2026 UTC). Current main still displays the old name. The GitHub repository slug and operational URLs are intentionally unchanged.
+This rebrand and signed-session compatibility candidate reapplies the previously reviewed [frontend PR #1](https://github.com/Deepak-cell311/CoveMind/pull/1) to the current security-patched main, with the CoveMind AI display name and preserved operational URLs. The owner has renamed the frontend GitHub repository to `CoveMind`; the backend repository name and service endpoints have not changed. See [rebrand verification](docs/rebrand-covemind.md) for the exact base and local test evidence. Hosted verification of this candidate remains pending.
 
 ## 1. Problem and proposed solution
 
@@ -40,7 +40,7 @@ The application is intended to demonstrate software architecture and integration
 
 The project consists of two Git repositories:
 
-- **Frontend (this repository):** [Deepak-cell311/CalmPath-AI](https://github.com/Deepak-cell311/CalmPath-AI)
+- **Frontend (this repository):** [Deepak-cell311/CoveMind](https://github.com/Deepak-cell311/CoveMind)
 - **Backend:** [Deepak-cell311/CalmPath-AI-Backend](https://github.com/Deepak-cell311/CalmPath-AI-Backend)
 
 ```mermaid
@@ -78,7 +78,7 @@ flowchart LR
 
 Client-side role checks and localStorage do not establish security. The backend must verify identity and permissions, isolate facilities/patients and validate incoming data. Publicly prefixed Next.js environment variables are shipped to browsers and must not contain secret values. Keep API keys, DB credentials and billing secret keys on servers. Review access controls, proxy boundaries, token storage/logging, debug endpoints, data retention and transport security before any real deployment.
 
-A separate [backend security PR #1](https://github.com/Deepak-cell311/CalmPath-AI-Backend/pull/1) proposes signed tokens, tenant-scoped patient access and debug hardening; it is not merged as of this snapshot. The full frontend/backend integration and token migration still require testing.
+The owner merged [backend security PR #1](https://github.com/Deepak-cell311/CalmPath-AI-Backend/pull/1) at commit `76af63e` (signed tokens, tenant-scoped patient access and debug hardening). This is verified in GitHub source, not in a deployed backend; full frontend/backend integration, configuration, token migration and remaining authorization risks still require testing.
 
 ## 4. Technology stack
 
@@ -133,8 +133,8 @@ README-PATIENT-API.md     Older patient-management integration guide
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Deepak-cell311/CalmPath-AI.git
-Set-Location CalmPath-AI
+git clone https://github.com/Deepak-cell311/CoveMind.git
+Set-Location CoveMind
 node --version
 pnpm --version
 pnpm install --frozen-lockfile --ignore-scripts
@@ -148,8 +148,8 @@ Open `http://localhost:3000`. Stop with Ctrl+C.
 ### Linux / WSL
 
 ```bash
-git clone https://github.com/Deepak-cell311/CalmPath-AI.git
-cd CalmPath-AI
+git clone https://github.com/Deepak-cell311/CoveMind.git
+cd CoveMind
 node --version
 pnpm --version
 pnpm install --frozen-lockfile --ignore-scripts
@@ -254,8 +254,8 @@ Use local or authorized test configuration. A production build needs server-side
 - Actual local production HTTP server returned HTTP 200 for nine public/auth/billing/dashboard/conversation routes.
 - Local smoke used inert configuration and loopback; no live authentication, database, patient, payment, AI or email integration test was performed.
 - [Next.js security review](docs/nextjs-security-upgrade.md) lists package changes, advisory IDs, test output and residual findings.
-- [Security PR #2](https://github.com/Deepak-cell311/CalmPath-AI/pull/2) was merged into main commit [13045db](https://github.com/Deepak-cell311/CalmPath-AI/commit/13045db4959b4a6a59e28831ed84cc363e2ec859). GitHub's Vercel combined status for that exact commit was successful. This verifies the build/deployment check, not full production functionality; a public live URL has not been independently verified for this documentation.
-- The separate rebrand candidate previously passed three static branding tests and a local build/smoke; those tests are not part of main until that PR is merged and reverified against the security upgrade.
+- [Security PR #2](https://github.com/Deepak-cell311/CoveMind/pull/2) was merged into main commit [13045db](https://github.com/Deepak-cell311/CoveMind/commit/13045db4959b4a6a59e28831ed84cc363e2ec859). GitHub's Vercel combined status for that exact commit was successful. This verifies the build/deployment check, not full production functionality; a public live URL has not been independently verified for this documentation.
+- The re-applied rebrand and signed-session compatibility repair retain the exact current dependency manifest and both lockfiles. [Candidate verification](docs/rebrand-covemind.md) records 25 Node cases and seven browser checks, signed-token guard, scoped facility overview and patient management list, signed family reminder/medication requests; backend integration uses fictional mocks only. The candidate is not yet deployed. Other legacy routes remain pending review.
 
 The production pnpm audit showed 90 → 41 findings, 39 direct Next.js findings → 0 and 5 critical → 0 at the time of the reviewed patch. Independent npm lock audit still reported seven high and one moderate affected package nodes, including inherited PostCSS. Advisory feeds can change. This is not a declaration of a secure application. Follow [official Next.js security guidance](https://nextjs.org/blog/december-2026-security-release) and recheck current security advisories before deployment.
 
@@ -300,7 +300,8 @@ Next.js combines website rendering with server routes, while React updates the i
 - [Patient API integration notes](README-PATIENT-API.md) — historical guide; read alongside the limitations above.
 - [Next.js dependency/security upgrade](docs/nextjs-security-upgrade.md) — actual review evidence.
 - [Backend repository](https://github.com/Deepak-cell311/CalmPath-AI-Backend) — backend contract and implementation.
-- [Frontend rebrand PR](https://github.com/Deepak-cell311/CalmPath-AI/pull/1) and [backend security PR](https://github.com/Deepak-cell311/CalmPath-AI-Backend/pull/1) — proposed, not yet merged in this snapshot.
+- [Frontend rebrand PR](https://github.com/Deepak-cell311/CoveMind/pull/1) — original candidate; see the [re-applied rebrand evidence](docs/rebrand-covemind.md).
+- [Backend security PR](https://github.com/Deepak-cell311/CalmPath-AI-Backend/pull/1) — merged in GitHub; backend deployment and integrated workflow remain unverified.
 
 Historical screenshots (they may show earlier labels/layouts; not production evidence):
 

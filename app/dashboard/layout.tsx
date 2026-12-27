@@ -50,7 +50,7 @@ function AppSidebar() {
             <div className="w-4 h-4 bg-white rounded-full"></div>
           </div>
           <div>
-            <h2 className="font-semibold text-gray-900">CalmPathAI</h2>
+            <h2 className="font-semibold text-gray-900">CoveMind AI</h2>
             <p className="text-sm text-gray-600">Memory Care Monitor</p>
           </div>
         </div>

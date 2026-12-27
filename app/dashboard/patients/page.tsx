@@ -3,6 +3,8 @@
 import type React from "react"
 
 import { useAuth } from "@/hooks/useAuth"
+import { useRouter } from "next/navigation"
+import { loadScopedDashboard } from "@/lib/scoped-session"
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -20,13 +22,13 @@ import { InviteUsageStats } from "@/components/InviteUsageStats"
 
 export default function PatientManagement() {
 
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const router = useRouter();
   const [isInviteDialogOpen, setIsInviteDialogOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [patients, setPatients] = useState<any[]>([]);
-  const [filterUserId, setFilterUserId] = useState("");
-  const [filteredPatients, setFilteredPatients] = useState<any[]>([]);
+  const [listError, setListError] = useState("");
   const [inviteForm, setInviteForm] = useState({
     firstName: "",
     lastName: "",
@@ -43,14 +45,10 @@ export default function PatientManagement() {
 
   // Use the custom hook for patient management
   const {
-    patients: hookPatients,
-    stats,
-    loading,
     error,
     createPatient,
-    deletePatient,
-    updatePatientStatus
-  } = usePatients(user?.facilityId)
+    deletePatient
+  } = usePatients(user?.facilityId, false) // page owns the signed list and refresh
 
   const handleInvitePatient = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -125,66 +123,39 @@ export default function PatientManagement() {
     }
   }
 
-  const fetchPatients = async (userId?: string) => {
+  const fetchPatients = async (signal?: AbortSignal) => {
+    if (!user) return;
     setIsLoading(true);
+    setListError("");
     try {
-      const url = new URL(`${process.env.NEXT_PUBLIC_API_URL}/api/patients`);
-      if (userId) {
-        url.searchParams.append('userId', userId);
-      }
-
-      const res = await fetch(url.toString(), {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
+      const result = await loadScopedDashboard({
+        baseUrl: process.env.NEXT_PUBLIC_API_URL || "",
+        storage: localStorage,
+        signal,
+        onSessionExpired: () => {
+          if (signal?.aborted) return;
+          logout();
+          router.replace("/auth/login");
         },
-        credentials: 'include',
       });
-
-      if (!res.ok) {
-        throw new Error(`HTTP error! status: ${res.status}`);
-      }
-
-      const patientsData = await res.json();
-      setPatients(patientsData);
-      console.log("Fetched patients:", patientsData);
-    } catch (error) {
-      console.error("Error fetching patients:", error);
+      if (!signal?.aborted) setPatients(result.patients);
+    } catch {
+      if (signal?.aborted) return;
+      setPatients([]);
+      setListError("Patient records could not be loaded. Please refresh or sign in again.");
     } finally {
-      setIsLoading(false);
+      if (!signal?.aborted) setIsLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchPatients()
-  }, [])
+    if (!user) return;
+    const controller = new AbortController();
+    fetchPatients(controller.signal);
+    return () => controller.abort();
+  }, [user]);
 
-  // If user id and patient id will be matched after that it will be shown into the frontend
-  useEffect(() => {
-    if (patients.length && user?.id) {
-      const filtered = patients.filter(patient => patient.userId === user.id);
-      setFilteredPatients(filtered);
-      console.log("Filtered patients:", filtered);
-    }
-  }, [patients, user]);
-
-  // useEffect(() => {
-  //   if (filterUserId.trim() === "") {
-  //     setFilteredPatients(patients);
-  //   } else {
-  //     const filtered = patients.filter(patient => 
-  //       patient.userId && patient.userId.toLowerCase().includes(filterUserId.toLowerCase())
-  //     );
-  //     setFilteredPatients(filtered);
-  //   }
-  // }, [patients, filterUserId]);
-
-
-  // Console log 
-  console.log("User: ", user)
-  console.log("Patient: ", patients)
-  console.log("Filtered Patients: ", filteredPatients)
-
+  if (!user) return <div>Loading...</div>;
 
   return (
     <>
@@ -213,7 +184,7 @@ export default function PatientManagement() {
               <DialogHeader>
                 <DialogTitle>Invite New Patient</DialogTitle>
                 <DialogDescription>
-                  Send an invitation to a patient to join CalmPath through your facility.
+                  Send an invitation to a patient to join CoveMind AI through your facility.
                 </DialogDescription>
               </DialogHeader>
               <form onSubmit={handleInvitePatient} className="space-y-4 h-[500px] overflow-y-auto">
@@ -375,10 +346,10 @@ export default function PatientManagement() {
                 <div>
                   <p className="text-sm font-medium text-gray-600 mb-1">Total Patients</p>
                   <p className="text-3xl font-bold text-gray-900">
-                    {loading ? (
+                    {isLoading ? (
                       <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
                     ) : (
-                      stats?.total || filteredPatients?.length
+                      listError ? "Unavailable" : patients.length
                     )}
                   </p>
                 </div>
@@ -395,7 +366,7 @@ export default function PatientManagement() {
                     {isLoading ? (
                       <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
                     ) : (
-                      stats?.active ?? (Array.isArray(patients) ? patients.filter((p) => p && p.status === "Active").length : 0)
+                      listError ? "Unavailable" : patients.filter(p => p.status === "Active").length
                     )}
                   </p>
                 </div>
@@ -412,7 +383,7 @@ export default function PatientManagement() {
                     {isLoading ? (
                       <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
                     ) : (
-                      stats?.invited ?? (Array.isArray(patients) ? patients.filter((p) => p && p.status === "Invited").length : 0)
+                      listError ? "Unavailable" : patients.filter(p => p.status === "Invited").length
                     )}
                   </p>
                 </div>
@@ -428,9 +399,9 @@ export default function PatientManagement() {
         </div> */}
 
         {/* Error Display */}
-        {error && (
+        {(listError || error) && (
           <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-            <p className="text-red-800">{error}</p>
+            <p role="alert" className="text-red-800">{listError || error}</p>
           </div>
         )}
 
@@ -445,11 +416,13 @@ export default function PatientManagement() {
                 <Loader2 className="w-16 h-16 animate-spin text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600">Loading patients...</p>
               </div>
-            ) : filteredPatients.length === 0 ? (
+            ) : listError ? (
+              <p className="p-4 text-center text-gray-600">Patient records are unavailable.</p>
+            ) : patients.length === 0 ? (
               <div className="text-center py-12">
                 <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">No patients yet</h3>
-                <p className="text-gray-600 mb-4">Start by inviting your first patient to join CalmPath.</p>
+                <p className="text-gray-600 mb-4">Start by inviting your first patient to join CoveMind AI.</p>
                 {/* <Button onClick={() => setIsInviteDialogOpen(true)}>
                   <Plus className="w-4 h-4 mr-2" />
                   Invite Patient
@@ -471,7 +444,7 @@ export default function PatientManagement() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredPatients.map((patient) => (
+                  {patients.map((patient) => (
                     <TableRow key={patient.id}>
                       <TableCell className="font-medium">
                         {patient.firstName} {patient.lastName}

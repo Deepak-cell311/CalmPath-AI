@@ -23,6 +23,7 @@ import {
 import { Heart, Camera, MessageCircle, Bell, User, LogOut, Plus, Upload, X, Tag, CreditCard, RefreshCw, Menu } from "lucide-react"
 import { useAuthRedirect } from "@/hooks/use-auth-redirect";
 import { toast } from "@/hooks/use-toast";
+import { deleteScopedResource, listScopedResources } from "@/lib/scoped-session";
 
 interface MemoryPhoto {
     id: number
@@ -199,7 +200,6 @@ export default function FamilyDashboard() {
                 return;
             }
 
-            console.log("Family Dashboard: Fetching user invite status with token:", token.substring(0, 20) + "...");
 
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/user-token`, {
                 headers: {
@@ -212,7 +212,6 @@ export default function FamilyDashboard() {
 
             if (response.ok) {
                 const userData = await response.json();
-                console.log("Family Dashboard: User data received:", userData);
                 setUser(userData);
                 setUserUsedInviteCode(userData.usedInviteCode || false);
             } else {
@@ -284,16 +283,18 @@ export default function FamilyDashboard() {
     };
 
     useEffect(() => {
-        if (!patientId) return;
-        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/patients/${patientId}/medications`, {
-            credentials: "include"
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                if (Array.isArray(data)) setMedications(data);
-            })
-            .catch((err) => console.error("Error fetching medications:", err));
-    }, [patientId]);
+        if (loading || !patientId) return;
+        const controller = new AbortController();
+        listScopedResources<Medication>({
+            baseUrl: process.env.NEXT_PUBLIC_API_URL || "",
+            storage: localStorage,
+            signal: controller.signal,
+            onSessionExpired: () => { if (!controller.signal.aborted) removeSessionExpired(); },
+        }, "medications", patientId)
+            .then(data => { if (!controller.signal.aborted) setMedications(data); })
+            .catch(() => { if (!controller.signal.aborted) setMedications([]); });
+        return () => controller.abort();
+    }, [patientId, loading]);
 
     // Fetch facility billing settings
     const fetchFacilityBilling = async () => {
@@ -435,17 +436,23 @@ export default function FamilyDashboard() {
         }
     };
 
+    const removeSessionExpired = () => {
+        setUser(null);
+        setReminders([]);
+        setMedications([]);
+        router.replace("/auth/login");
+    };
+
     const handleRemoveMedication = async (id: number) => {
         try {
-            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/medications/${id}`, {
-                method: "DELETE",
-                // credentials: "include",
-            });
-            if (res.ok) {
-                setMedications((prev) => prev.filter((med) => med.id !== id));
-            }
-        } catch (err) {
-            console.error("Error deleting medication:", err);
+            await deleteScopedResource({
+                baseUrl: process.env.NEXT_PUBLIC_API_URL || "",
+                storage: localStorage,
+                onSessionExpired: removeSessionExpired,
+            }, "medications", id);
+            setMedications(prev => prev.filter(med => med.id !== id));
+        } catch {
+            toast({ title: "Unable to delete medication", description: "Please refresh or sign in again.", variant: "destructive" });
         }
     };
     const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -593,41 +600,24 @@ export default function FamilyDashboard() {
 
 
 
-    // Fetch reminders for the patient
-    const fetchReminders = async () => {
-        try {
-            if (!patientId) {
-                console.log("No patient ID, skipping fetch reminders");
-                return;
-            }
-
-            console.log("Fetching reminders for patient:", patientId);
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/patients/${patientId}/reminders`, {
-                credentials: 'include'
-            });
-            console.log("Fetch reminders response status:", response.status);
-
-            if (response.ok) {
-                const data = await response.json();
-                console.log("Fetched reminders:", data);
-                setReminders(data);
-            } else {
-                console.error("Failed to fetch reminders, status:", response.status);
-                const errorData = await response.json().catch(() => ({}));
-                console.error("Error data:", errorData);
-            }
-        } catch (error) {
-            console.error("Error fetching reminders:", error);
-        }
-    };
-
+    // Load reminders with the same signed session as the delete operation.
     useEffect(() => {
-        if (patientId) {
-            fetchReminders();
-        }
-    }, [patientId]);
-
-
+        if (loading || !patientId) return;
+        const controller = new AbortController();
+        listScopedResources<Reminder>({
+            baseUrl: process.env.NEXT_PUBLIC_API_URL || "",
+            storage: localStorage,
+            signal: controller.signal,
+            onSessionExpired: () => { if (!controller.signal.aborted) removeSessionExpired(); },
+        }, "reminders", patientId)
+            .then(data => { if (!controller.signal.aborted) setReminders(data); })
+            .catch(() => {
+                if (controller.signal.aborted) return;
+                setReminders([]);
+                toast({ title: "Reminders unavailable", description: "Please refresh or sign in again.", variant: "destructive" });
+            });
+        return () => controller.abort();
+    }, [patientId, loading]);
 
     // Add reminder
     const handleAddReminder = async () => {
@@ -697,22 +687,16 @@ export default function FamilyDashboard() {
     // Remove reminder
     const handleRemoveReminder = async (id: number) => {
         try {
-            const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/reminders/${id}`, {
-                method: "DELETE",
-            });
-
-            if (response.ok) {
-                setReminders(prev => prev.filter(r => r.id !== id));
-            } else {
-                alert("Failed to delete reminder");
-            }
-        } catch (error) {
-            console.error("Error deleting reminder:", error);
-            alert("Failed to delete reminder");
+            await deleteScopedResource({
+                baseUrl: process.env.NEXT_PUBLIC_API_URL || "",
+                storage: localStorage,
+                onSessionExpired: removeSessionExpired,
+            }, "reminders", id);
+            setReminders(prev => prev.filter(r => r.id !== id));
+        } catch {
+            toast({ title: "Unable to delete reminder", description: "Please refresh or sign in again.", variant: "destructive" });
         }
     };
-
-
 
     const handleStartSubscription = async () => {
         setIsLoading(true);
@@ -1114,11 +1098,11 @@ export default function FamilyDashboard() {
                     <div className="flex items-center gap-2 sm:gap-3">
                         <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 fill-blue-600" />
                         <div className="hidden sm:block">
-                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">CalmPath Family</h1>
+                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">CoveMind AI Family</h1>
                             <p className="text-sm text-gray-600">Care Dashboard</p>
                         </div>
                         <div className="sm:hidden">
-                            <h1 className="text-lg font-bold text-gray-900">CalmPath</h1>
+                            <h1 className="text-lg font-bold text-gray-900">CoveMind AI</h1>
                             <p className="text-xs text-gray-600">Family</p>
                         </div>
                     </div>
